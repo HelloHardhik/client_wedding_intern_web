@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wedding Invitation</title>
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Tiro+Tamil&family=Prata&family=Abril+Fatface&family=Cormorant+Garamond:wght@300;400;600&family=Montserrat:wght@300;400&display=swap"
+        rel="stylesheet">
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <!-- Confetti / Particles -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+
+<body>
+
+    <!-- 1. Loader Page -->
+    <div id="loader">
+        <div class="loader-images">
+            <!-- Initial image shown, then both -->
+            <img src="loader image/Loader_updated.jpeg" alt="Loading 1" class="load-img load-img-1 active">
+            <img src="loader image/Loader_updated.jpeg" alt="Loading 2" class="load-img load-img-2">
+        </div>
+        <div class="loader-content">
+            <h1 class="loader-title" data-i18n="loaderTitle">Kalyanam panna porom… adhuvum mass ah panna porom!</h1>
+            <button id="enter-btn" class="glass-btn hidden">
+                <span data-i18n="clickToEnter">Arambikalama!!</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Floating Audio & Lang Controls -->
+    <div class="floating-controls">
+        <button id="music-toggle" class="glass-btn btn-icon">🔊</button>
+        <button id="lang-toggle" class="glass-btn btn-lang">EN</button>
+    </div>
+
+    <audio id="bg-music" loop>
+        <source src="music/audio.mpeg" type="audio/mpeg">
+    </audio>
+
+    <div id="main-content" style="display: none;">
+        <!-- Flying Pigeons -->
+        <div class="pigeon pigeon-1">🕊️</div>
+        <div class="pigeon pigeon-2">🕊️</div>
+
+        <!-- Floating Hearts container -->
+        <div id="hearts-container"></div>
+
+        <section class="landing-hero">
+            <div class="landing-hero-bg"></div>
+            <div class="landing-hero-overlay"></div>
+
+            <div class="landing-hero-content text-center">
+                <p class="hero-kicker" data-i18n="heroKicker">Wedding Invitation</p>
+                <h1 class="couple-names great-vibes" data-i18n="coupleNames">Santhosh & Vanathi</h1>
+                <p class="wedding-date" data-i18n="weddingDate">May 27, 2026</p>
+                <p class="hero-copy playfair" data-i18n="heroCopy">A celebration of love, family, and the beautiful
+                    beginning of forever.</p>
+
+                <div class="countdown-container">
+                    <h2 class="countdown-title playfair text-white" data-i18n="countdownTitle">Before the vows, there’s
+                        this countdown…</h2>
+                    <div class="countdown glass-panel">
+                        <div class="cd-item"><span id="days">00</span>
+                            <p data-i18n="days"></p>
+                        </div>
+                        <div class="cd-item"><span id="hours">00</span>
+                            <p data-i18n="hours"></p>
+                        </div>
+                        <div class="cd-item"><span id="minutes">00</span>
+                            <p data-i18n="minutes"></p>
+                        </div>
+                        <div class="cd-item"><span id="seconds">00</span>
+                            <p data-i18n="seconds"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-btn-area"
+                    style="display: flex; flex-direction: column; align-items: center; gap: 1rem;">
+                    <button class="primary-btn glow-btn open-invitation-trigger">
+                        <span data-i18n="btnInvitation">Download Invitation</span>
+                    </button>
+                    <button id="trailer-btn" class="primary-btn glow-btn"
+                        style="background: linear-gradient(135deg, #444, #000); border: 1px solid rgba(255,255,255,0.3);">
+                        <span data-i18n="btnTrailer">Watch Trailer</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section class="sticky-scroll-section" aria-label="Wedding couple scroll animation">
+            <div class="sticky-scroll-pin">
+                <div class="scroll-copy scroll-copy-spacer">
+                    <p class="scroll-eyebrow" data-i18n="scrollEyebrow">Scroll to bring them together</p>
+                </div>
+
+                <div class="couple-stage" aria-hidden="true">
+                    <div class="meeting-glow"></div>
+                    <img id="groom-character" class="character groom-character" src="Groom.png" alt="Groom">
+                    <img id="bride-character" class="character bride-character" src="bride.png" alt="Bride">
+                </div>
+
+                <div id="corner-kural" class="corner-kural" aria-live="polite">
+                    <p class="corner-kural-text" data-i18n="thirukkuralText">அன்பும் அறனும் உடைத்தாயின்
+                        இல்வாழ்க்கை<br>பண்பும் பயனும் அது</p>
+                    <p class="corner-kural-meaning" data-i18n="thirukkuralMeaning">கணவன் மனைவியருக்குள் அன்புப்
+                        பிணைப்பும், அறநெறிப்படியே நிகழ்ந்து வருவதும் உடையதானால், இல்வாழ்க்கையில் பண்பும் பயனும் அந்த
+                        வாழ்வே ஆகும்</p>
+                </div>
+
+                <div class="scroll-footer-hint" data-i18n="scrollFooterHint">Keep scrolling to complete the meeting.
+                </div>
+            </div>
+        </section>
+
+        <section class="roadmap-section" aria-label="Wedding roadmap">
+            <div class="roadmap-overlay"></div>
+            <div class="roadmap-inner">
+                <div class="roadmap-header glass-panel">
+                    <p class="scroll-eyebrow" data-i18n="roadmapTitle">Wedding Roadmap</p>
+                    <h2 class="section-title playfair" data-i18n="roadmapSub">A vertical path of moments</h2>
+                </div>
+
+                <div class="roadmap-list">
+                    <div id="roadmap-heart" class="roadmap-heart" aria-hidden="true">
+                        <span class="roadmap-heart-symbol">❤️</span>
+                    </div>
+                    <div class="roadmap-line" aria-hidden="true"></div>
+
+                    <div class="roadmap-step roadmap-step-left">
+                        <div class="roadmap-pair">
+                            <article class="roadmap-card">
+                                <span class="roadmap-marker" aria-hidden="true"></span>
+                                <p class="roadmap-badge">01</p>
+                                <h3>First Meet</h3>
+                                <p class="roadmap-text" data-i18n="tlFirstMeet">First Meet</p>
+                            </article>
+                            <figure class="roadmap-media" aria-label="First meet moment">
+                                <img src="roadmap memes/first meet.jpg" alt="First meet meme" loading="lazy">
+                            </figure>
+                        </div>
+                    </div>
+
+                    <div class="roadmap-step roadmap-step-right">
+                        <div class="roadmap-pair">
+                            <article class="roadmap-card">
+                                <span class="roadmap-marker" aria-hidden="true"></span>
+                                <p class="roadmap-badge">02</p>
+                                <h3>Engagement</h3>
+                                <p class="roadmap-text" data-i18n="tlEngagement">Engagement</p>
+                            </article>
+                            <figure class="roadmap-media" aria-label="Engagement moment">
+                                <img src="roadmap memes/engagement.gif" alt="Engagement meme" loading="lazy">
+                            </figure>
+                        </div>
+                    </div>
+
+                    <div class="roadmap-step roadmap-step-left">
+                        <div class="roadmap-pair">
+                            <article class="roadmap-card">
+                                <span class="roadmap-marker" aria-hidden="true"></span>
+                                <p class="roadmap-badge">03</p>
+                                <h3>Nuptial</h3>
+                                <p class="roadmap-text" data-i18n="tlNuptial">Nuptial</p>
+                            </article>
+                            <figure class="roadmap-media" aria-label="Nuptial moment">
+                                <img src="roadmap memes/nuptial.jpg" alt="Nuptial meme" loading="lazy">
+                            </figure>
+                        </div>
+                    </div>
+
+                    <div class="roadmap-step roadmap-step-right">
+                        <div class="roadmap-pair">
+                            <article class="roadmap-card">
+                                <span class="roadmap-marker" aria-hidden="true"></span>
+                                <p class="roadmap-badge">04</p>
+                                <h3>Wedding Day</h3>
+                                <p class="roadmap-text" data-i18n="tlMarriage">Wedding Day</p>
+                            </article>
+                            <figure class="roadmap-media" aria-label="Wedding day moment">
+                                <img src="roadmap memes/Marriage.gif" alt="Wedding day meme" loading="lazy">
+                            </figure>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="content-wrapper">
+
+            <!-- DASHBOARD NAV & SECTIONS -->
+            <section class="dashboard-area section-spacing">
+                <nav class="dashboard-nav glass-panel">
+                    <button class="nav-btn active" data-target="meme-sec" data-i18n="navMeme">Meme Mode</button>
+                    <button class="nav-btn" data-target="events-sec" data-i18n="navEvents">Events</button>
+                    <button class="nav-btn" data-target="location-sec" data-i18n="navLocation">Location</button>
+                </nav>
+
+                <div class="dashboard-content">
+
+                    <!-- Random Meme Section -->
+                    <div id="meme-sec" class="dash-section">
+                        <div class="glass-panel text-center random-meme-panel">
+                            <h2 class="section-title playfair" style="margin-bottom: 1rem;" data-i18n="memeTitle">Tamil
+                                Marriage Meme Mode</h2>
+                            <p class="meme-subtitle" data-i18n="memeSub">Tap the button to reveal a random wedding meme
+                                surprise.</p>
+
+                            <button id="random-meme-btn" class="primary-btn glow-btn random-meme-btn" type="button"
+                                data-i18n="randomMemeBtn">Give Me A Random Meme</button>
+
+                            <div class="random-meme-stage">
+                                <img id="random-meme-img" class="random-meme-img" alt="Random Tamil marriage meme"
+                                    hidden>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Events -->
+                    <div id="events-sec" class="dash-section">
+                        <div class="events-grid">
+                            <div class="event-card glass-panel tilt-card">
+                                <h3 data-i18n="event1Title">Engagement</h3>
+                                <p class="event-date" data-i18n="event1Date">Tuesday, 26th May 2026</p>
+                                <p class="event-venue" data-i18n="event1Venue">Rajayammal Wedding Hall</p>
+                                <p class="event-desc" data-i18n="event1Desc">Opposite New Bus Stand, Solar, Erode.</p>
+                            </div>
+                            <div class="event-card glass-panel tilt-card">
+                                <h3 data-i18n="event2Title">Muhurtham</h3>
+                                <p class="event-date" data-i18n="event2Date">Wednesday, 27th May 2026</p>
+                                <p class="event-venue" data-i18n="event2Venue">Lakkapuram, Ring Road</p>
+                                <p class="event-desc" data-i18n="event2Desc">At the auspicious Senbagamalai Murugan
+                                    Temple</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Location -->
+                    <div id="location-sec" class="dash-section">
+                        <div class="wedding-ticket glass-panel tilt-card">
+                            <div class="ticket-header">
+                                <span class="ticket-label" data-i18n="locationTitle">Wedding Destination</span>
+                                <span class="ticket-serial">#WED2026-05-27</span>
+                            </div>
+                            <div class="ticket-main">
+                                <div class="ticket-left">
+                                    <div class="location-details">
+                                        <h3 data-i18n="hallName">Rajayammal Wedding Hall</h3>
+                                        <p data-i18n="hallAddress">Opposite New Bus Stand, Solar, Erode.</p>
+                                    </div>
+                                    <div class="location-links" style="margin-top: 1.5rem;">
+                                        <a href="https://maps.app.goo.gl/WcYFbQqVH1KnYpx7A" target="_blank"
+                                            class="primary-btn glow-btn" data-i18n="viewOnMap"
+                                            style="text-decoration: none; display: inline-block;">Navigate via Maps
+                                            🚗</a>
+                                    </div>
+                                </div>
+                                <div class="ticket-divider"></div>
+                                <div class="ticket-right">
+                                    <p class="scan-label">SCAN FOR MAP</p>
+                                    <a href="https://maps.app.goo.gl/WcYFbQqVH1KnYpx7A" target="_blank" class="qr-link">
+                                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=https%3A%2F%2Fmaps.app.goo.gl%2FWcYFbQqVH1KnYpx7A"
+                                            alt="QR Code Location" class="qr-code-img">
+                                    </a>
+                                </div>
+                            </div>
+                            <!-- Side notches for ticket look -->
+                            <div class="ticket-notches">
+                                <div class="notch left"></div>
+                                <div class="notch right"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Fun Video Modal Trigger -->
+            <section class="invitation-btn-section section-spacing text-center">
+                <button id="footer-invitation-btn" class="primary-btn glow-btn" style="font-size:1.5rem;">
+                    <span data-i18n="btnInvitation">Download Invitation 💌</span>
+                </button>
+            </section>
+
+            <footer class="text-center pb-4">
+                <p data-i18n="footerText">Kaththukita moththa vithaiyu erakirukom by Dharsini, Keerthi Kumar, Hardhik
+                </p>
+            </footer>
+
+        </div>
+    </div>
+
+    <!-- Video Modal -->
+    <div id="video-modal" class="modal">
+        <div class="modal-content glass-panel">
+            <span class="close-modal">&times;</span>
+            <video id="fun-video" controls style="display: none;">
+                <source src="fun video/Athula Onnum Illa Keela Pottru.mp4" type="video/mp4">
+                Your browser does not support HTML video.
+            </video>
+            <img id="invitation-img" src="invitation/invitation.jpeg" alt="Wedding Invitation" style="display: none;">
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script type="module" src="js/main.js"></script>
+</body>
+
+</html>
